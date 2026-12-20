@@ -1,0 +1,71 @@
+:root{
+  --bg:#0e1116; --card:#171c24; --card2:#1d242f; --line:#2a3342;
+  --text:#e8edf4; --muted:#93a1b5; --accent:#6c5cff; --accent2:#00c2a8;
+  --keep:#00c2a8; --cut:#3a4353; --danger:#ff6b6b; --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(14,17,22,.92);backdrop-filter:blur(8px);z-index:5}
+.brand{font-size:20px;letter-spacing:.2px}.brand .logo{color:var(--accent2)}
+.btn{border:1px solid var(--line);background:var(--card2);color:var(--text);padding:9px 16px;border-radius:10px;cursor:pointer;font-size:14px;display:inline-block}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),#8a5cff);border:none;color:#fff;font-weight:600}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.icon{padding:9px 12px}
+.btn.listening{background:var(--danger);color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;padding:18px 22px;max-width:1500px;margin:0 auto}
+@media(max-width:980px){.layout{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:16px}
+.card h2{margin:0 0 10px;font-size:16px}.card h3{margin:16px 0 8px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.player-wrap{position:relative;background:#000;border-radius:var(--radius);overflow:hidden;aspect-ratio:16/9;border:1px solid var(--line)}
+.player-wrap.dragover{outline:3px dashed var(--accent2);outline-offset:-10px}
+video{width:100%;height:100%;display:block}
+.empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:radial-gradient(ellipse at 50% 30%,#1c2433,#0b0e13)}
+.empty h1{margin:8px 0;font-size:28px}.empty p{color:var(--muted);max-width:520px;line-height:1.55}
+.empty-icon{font-size:44px}
+.mode-row{display:flex;gap:8px;flex-wrap:wrap}
+.mode-tab{flex:1;min-width:120px;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--muted);cursor:pointer;font-size:14px;font-weight:600}
+.mode-tab.active{color:#fff;border-color:var(--accent);background:linear-gradient(135deg,rgba(108,92,255,.35),rgba(0,194,168,.25))}
+.blurb{color:var(--muted);margin:10px 2px 0;line-height:1.5;font-size:14px}
+.tennis-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.tennis-options label{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;cursor:pointer}
+.control-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:16px}
+.switch-label,.slider-label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.slider-label input{accent-color:var(--accent)}
+input[type=checkbox]{accent-color:var(--accent2);width:16px;height:16px}
+.progress{height:22px;background:var(--card2);border-radius:8px;margin-top:14px;position:relative;overflow:hidden}
+.progress #progressBar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .2s}
+.progress span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px}
+.status{color:var(--muted);font-size:13px;margin:12px 2px 0}
+.timeline-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:10px;flex-wrap:wrap;gap:8px}
+.legend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin:0 4px 0 10px}
+.sw.keep{background:var(--keep)}.sw.cut{background:var(--cut)}
+.time-readout{font-variant-numeric:tabular-nums;color:var(--text)}
+.timeline{position:relative;height:56px;background:var(--card2);border-radius:10px;overflow:hidden;cursor:pointer}
+.seg{position:absolute;top:0;bottom:0;border-right:1px solid rgba(0,0,0,.35)}
+.seg.keep{background:linear-gradient(180deg,#00d9b8,#009e87)}
+.seg.cut{background:repeating-linear-gradient(45deg,#39424f,#39424f 6px,#313a46 6px,#313a46 12px)}
+.seg:hover{filter:brightness(1.25)}
+.playhead{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.8);pointer-events:none;z-index:2}
+.hint{color:var(--muted);font-size:12px;margin:8px 2px 0}
+.sidebar .card:first-child{margin-top:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px}
+.chip b{color:var(--accent2)}
+.summary{line-height:1.6;color:#cdd6e4;margin:0}
+.highlights{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.highlights li button{width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.highlights li button:hover{border-color:var(--accent2)}
+.highlights .ts{color:var(--accent2);font-weight:700;font-variant-numeric:tabular-nums}
+.highlights .why{color:var(--muted);font-size:13px}
+.muted{color:var(--muted)}
+.chat-log{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto;margin-bottom:12px}
+.msg{padding:10px 13px;border-radius:14px;line-height:1.5;font-size:14px;max-width:92%}
+.msg.user{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
+.msg.ai{align-self:flex-start;background:var(--card2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.chat-suggestions{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip-btn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:5px 11px;font-size:12px;cursor:pointer}
+.chip-btn:hover{color:var(--text);border-color:var(--accent)}
+.chat-form{display:flex;gap:8px}
+.chat-form input{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 13px;font-size:14px}
+.foot{color:var(--muted);font-size:13px;text-align:center;padding:8px 22px 28px;line-height:1.6}

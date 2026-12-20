@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VideoExpert — AI-assisted video viewer &amp; editor</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">✂</span> VideoExpert <strong>Studio</strong></div>
+  <div class="top-actions">
+    <label class="btn ghost" for="fileInput">Open video</label>
+    <input id="fileInput" type="file" accept="video/*" hidden>
+    <button id="exportBtn" class="btn ghost" disabled>Export edit</button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- Left: workspace -->
+  <section class="workspace">
+    <div id="dropZone" class="player-wrap">
+      <video id="player" controls playsinline></video>
+      <div id="emptyState" class="empty">
+        <div class="empty-icon">🎬</div>
+        <h1>Drop a video here</h1>
+        <p>Meetings, matches, lectures, screen recordings — VideoExpert finds the dead time and skips it for you. Everything is analysed locally in your browser; your video never leaves your machine.</p>
+        <label class="btn primary" for="fileInput">Choose a video file</label>
+      </div>
+    </div>
+
+    <div class="controls card">
+      <div class="mode-row" role="tablist" aria-label="Editing mode">
+        <button class="mode-tab active" data-mode="freestyle">✨ Freestyle</button>
+        <button class="mode-tab" data-mode="meetings">💼 Meetings</button>
+        <button class="mode-tab" data-mode="sports">🏟 Sports</button>
+        <button class="mode-tab" data-mode="tennis">🎾 Tennis</button>
+      </div>
+      <p id="modeBlurb" class="blurb"></p>
+
+      <div id="tennisOptions" class="tennis-options" hidden>
+        <label><input type="checkbox" id="optBetween" checked> Exclude time between points</label>
+        <label><input type="checkbox" id="optFaults"> Exclude first-serve faults</label>
+        <label><input type="checkbox" id="optRallies"> Isolate 5+ shot rallies</label>
+        <label><input type="checkbox" id="optWinners"> Winners only</label>
+      </div>
+
+      <div class="control-row">
+        <button id="analyzeBtn" class="btn primary" disabled>⚡ Smart Processing</button>
+        <label class="switch-label">
+          <input type="checkbox" id="skipToggle" checked>
+          <span>Auto-skip dead time</span>
+        </label>
+        <label class="slider-label">Keep more
+          <input id="sensitivity" type="range" min="0" max="100" value="50">
+          <span>Cut harder</span>
+        </label>
+      </div>
+      <div id="progressWrap" class="progress" hidden><div id="progressBar"></div><span id="progressText"></span></div>
+      <p id="statusLine" class="status">Load a video to begin.</p>
+    </div>
+
+    <div class="card timeline-card">
+      <div class="timeline-head">
+        <span>Timeline</span>
+        <span class="legend"><i class="sw keep"></i> Keep <i class="sw cut"></i> Dead time / cut</span>
+        <span id="timeReadout" class="time-readout">0:00 / 0:00</span>
+      </div>
+      <div id="timeline" class="timeline" title="Click to seek · double-click a zone to flip keep/cut">
+        <div id="playhead" class="playhead" hidden></div>
+      </div>
+      <p class="hint">Click the timeline to seek. Double-click a zone to flip it between keep and cut.</p>
+    </div>
+  </section>
+
+  <!-- Right: insights + chat -->
+  <aside class="sidebar">
+    <section class="card insights">
+      <h2>AI Summary &amp; Highlights</h2>
+      <div id="statChips" class="chips"></div>
+      <p id="summaryText" class="summary">Run Smart Processing and I'll summarise the video, flag the key moments, and build your highlight reel here.</p>
+      <h3>Top Highlight Clips</h3>
+      <ol id="highlightList" class="highlights"><li class="muted">No highlights yet.</li></ol>
+    </section>
+
+    <section class="card chat">
+      <h2>Tailor it by talking</h2>
+      <div id="chatLog" class="chat-log" aria-live="polite"></div>
+      <div class="chat-suggestions">
+        <button class="chip-btn">Just show me decisions</button>
+        <button class="chip-btn">Tennis — winners only</button>
+        <button class="chip-btn">Cut more aggressively</button>
+        <button class="chip-btn">How much did you save?</button>
+      </div>
+      <form id="chatForm" class="chat-form">
+        <button type="button" id="micBtn" class="btn icon" title="Speak your instruction">🎙</button>
+        <input id="chatInput" type="text" placeholder="e.g. Isolate the long rallies…" autocomplete="off">
+        <button class="btn primary" type="submit">Send</button>
+      </form>
+    </section>
+  </aside>
+</main>
+
+<footer class="foot">
+  Local-first analysis (audio energy + motion) runs entirely in your browser.
+  Content-level AI — transcription, speaker ID, stroke/decision detection — plugs in via an analysis backend; see README.
+</footer>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
